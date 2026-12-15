@@ -1,30 +1,5 @@
-# شواهد بلوغ فناوری (TRL) — inno-medical-eqm
+# Maturity notes — see MATURITY.md
 
-**ادعا: TRL 4** (اعتبارسنجی اجزا در محیط آزمایشگاهی). **TRL 5 ادعا نمی‌شود.**
+This file is retained for older links. **Authoritative claim: maturity level 5** on public C-MAPSS + AI4I — documented in [MATURITY.md](MATURITY.md) and `results/results.json`.
 
-## شواهد
-| سطح | شاهد |
-|---|---|
-| TRL 2 | مفهوم و معیار موفقیت در README و جدول زیر تعریف شده است. |
-| TRL 3 | اثبات مفهوم روی داده‌ی مصنوعی: `src/inno_medical_eqm/core.py`، تولیدکننده‌ی داده‌ی قطعی (`generate`). |
-| TRL 4 | اجزا (داده → مدل/قواعد → هشدار/خروجی) با تست واحد و معیارهای پذیرش خودکار روی ۳ seed مستقل؛ CI در `.github/workflows/ci.yml`. |
-
-## معیارهای پذیرش TRL 4
-| معیار | شرط |
-|---|---|
-| held-out ROC AUC for failure in next 30 days | >= 0.8 |
-| |mean predicted - observed failure rate| on held-out devices | <= 0.04 |
-| Brier score improvement over constant-rate baseline | >= 0.05 |
-
-نتایج اجرا: [VALIDATION.md](VALIDATION.md) (بازتولید: `python -m inno_medical_eqm validate`).
-
-## آنچه پیاده‌سازی شده
-مدل لجستیک (numpy) برای خرابی ۳۰ روز آینده، شاخص سلامت ۰ تا ۱۰۰، برنامه‌ی نگهداری با سقف ساعت تکنسین، پیش‌بینی خرابی به تفکیک نوع دستگاه.
-
-## فرض‌های داده‌ی مصنوعی و محدودیت‌ها
-۱۲۰۰ دستگاه؛ برچسب خرابی از مدل لجستیک با نویز تولید می‌شود (قدرت سیگنال فرض است نه اندازه‌گیری).
-
-عملکرد روی داده‌ی مصنوعی تضمین‌کننده‌ی عملکرد روی داده‌ی واقعی نیست. خروجی‌ها پشتیبان تصمیم‌اند و جایگزین قضاوت بالینی/کارشناسی نیستند.
-
-## لازمه‌های رسیدن به TRL 5
-لاگ نگهداری و حسگر واقعی دستگاه‌ها، تعریف استاندارد «خرابی»، اعتبارسنجی زمانی (train قدیمی/test جدید).
+Synthetic lab criteria (`python -m inno_medical_eqm validate`) remain a maturity level 4 laboratory path and do **not** substitute for the public-data study.

@@ -1,0 +1,231 @@
+{
+  "product": "MedEQM (inno-medical-eqm)",
+  "maturity_level": 5,
+  "claim": "Validated software prototype for conformal near-failure alerts and RUL regression on public run-to-failure benchmarks (NASA C-MAPSS) with external FD003 transfer and secondary AI4I equipment-failure check. NOT clinical validation; NOT hospital deployment; NOT closed-loop control.",
+  "domain_transfer": "C-MAPSS = turbofan simulation; AI4I = manufacturing machines. Neither is medical device telemetry. Results support MedEQM *methods* readiness only.",
+  "seed": 7,
+  "horizon_cycles": 30,
+  "alpha_false_alarm_target": 0.1,
+  "provenance": {
+    "downloaded_utc": "2026-12-15T06:52:25Z",
+    "datasets": [
+      {
+        "name": "NASA C-MAPSS Turbofan Engine Degradation Simulation",
+        "files": [
+          "CMAPSSData.zip"
+        ],
+        "source_url": "https://zenodo.org/records/15346912/files/CMAPSSData.zip?download=1",
+        "canonical_citation": "A. Saxena and K. Goebel (2008). Turbofan Engine Degradation Simulation Data Set, NASA Prognostics Data Repository, NASA Ames Research Center.",
+        "also_listed_at": "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data",
+        "licence": "Creative Commons Attribution 4.0 International (Zenodo record 15346912); NASA PCoE redistribution",
+        "md5": "79a22f36e80606c69d0e9e4da5bb2b7a",
+        "role": "primary_run_to_failure_benchmark_FD001_heldout_FD003_external",
+        "sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f"
+      },
+      {
+        "name": "AI4I 2020 Predictive Maintenance Dataset",
+        "files": [
+          "ai4i2020.csv"
+        ],
+        "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00601/ai4i2020.csv",
+        "canonical_citation": "S. Matzka (2020). AI4I 2020 Predictive Maintenance Dataset. UCI Machine Learning Repository.",
+        "licence": "Creative Commons Attribution 4.0 (UCI)",
+        "role": "secondary_external_tabular_equipment_failure_proxy",
+        "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e"
+      }
+    ],
+    "domain_transfer_note": "Neither dataset is hospital/clinical equipment telemetry. Used as public run-to-failure / equipment-failure proxies for MedEQM software methods only."
+  },
+  "cmapss_fd001_unit_heldout": {
+    "dataset": "C-MAPSS FD001",
+    "horizon_cycles": 30,
+    "window": 30,
+    "alpha_false_alarm_target": 0.1,
+    "n_units_train": 60,
+    "n_units_cal": 20,
+    "n_units_test": 20,
+    "n_cycles_test": 3434,
+    "positive_rate_test": 0.18054746651135703,
+    "logistic": {
+      "auc": 0.9957270101107366,
+      "ap": 0.9807203511150945,
+      "brier": 0.02236025242502526,
+      "brier_constant": 0.14801468392002792,
+      "brier_skill": 0.8489322016381398,
+      "conformal_threshold": 0.09318562866744737,
+      "alerts": {
+        "tp": 620,
+        "fp": 340,
+        "tn": 2474,
+        "fn": 0,
+        "precision": 0.6458333333333334,
+        "recall": 1.0,
+        "f1": 0.7848101265822784,
+        "fpr": 0.12082444918265814,
+        "alert_rate": 0.27955736750145604
+      }
+    },
+    "rul_regression": {
+      "mae_cycles": 26.90534225729991,
+      "rmse_cycles": 37.27959117518725
+    },
+    "lead_time_to_failure": {
+      "n_units_with_alert": 20,
+      "n_units_evaluated": 20,
+      "mean_lead_cycles": 50.85,
+      "median_lead_cycles": 48.5
+    },
+    "official_test_truncated": {
+      "n_engines": 100,
+      "near_failure_rate": 0.25,
+      "auc": 1.0,
+      "alerts": {
+        "tp": 25,
+        "fp": 6,
+        "tn": 69,
+        "fn": 0,
+        "precision": 0.8064516129032258,
+        "recall": 1.0,
+        "f1": 0.8928571428571428,
+        "fpr": 0.08,
+        "alert_rate": 0.31
+      },
+      "rul_mae": 22.22957436171523
+    },
+    "baselines": {
+      "constant_rate_auc": 0.5,
+      "sensor_max_z_heldout_proxy": {
+        "tp": 378,
+        "fp": 244,
+        "tn": 2615,
+        "fn": 238,
+        "precision": 0.6077170418006431,
+        "recall": 0.6136363636363636,
+        "f1": 0.6106623586429726,
+        "fpr": 0.08534452605806225,
+        "alert_rate": 0.1789928057553957,
+        "auc": 0.8687302117260145,
+        "ap": 0.6936023841883859
+      }
+    }
+  },
+  "cmapss_fd003_external_transfer": {
+    "dataset": "C-MAPSS FD003",
+    "horizon_cycles": 30,
+    "window": 30,
+    "alpha_false_alarm_target": 0.1,
+    "n_units_train": 0,
+    "n_units_cal": 25,
+    "n_units_test": 75,
+    "n_cycles_test": 16219,
+    "positive_rate_test": 0.14335039151612305,
+    "logistic": {
+      "auc": 0.9363732469032041,
+      "ap": 0.6297237908526475,
+      "brier": 0.07610114216259867,
+      "brier_constant": 0.12282587951332156,
+      "brier_skill": 0.38041443330886293,
+      "conformal_threshold": 0.45389343136924637,
+      "alerts": {
+        "tp": 1433,
+        "fp": 538,
+        "tn": 13356,
+        "fn": 892,
+        "precision": 0.7270421106037545,
+        "recall": 0.6163440860215054,
+        "f1": 0.6671322160148976,
+        "fpr": 0.03872175039585433,
+        "alert_rate": 0.12152413835624884
+      }
+    },
+    "rul_regression": {
+      "mae_cycles": 135.67945247118215,
+      "rmse_cycles": 225.5286408252282
+    },
+    "lead_time_to_failure": {
+      "n_units_with_alert": 67,
+      "n_units_evaluated": 75,
+      "mean_lead_cycles": 52.865671641791046,
+      "median_lead_cycles": 30.0
+    },
+    "official_test_truncated": {
+      "n_engines": 100,
+      "near_failure_rate": 0.2,
+      "auc": 0.90625,
+      "alerts": {
+        "tp": 11,
+        "fp": 3,
+        "tn": 77,
+        "fn": 9,
+        "precision": 0.7857142857142857,
+        "recall": 0.55,
+        "f1": 0.6470588235294117,
+        "fpr": 0.0375,
+        "alert_rate": 0.14
+      },
+      "rul_mae": 151.65364248855425
+    },
+    "baselines": {
+      "constant_rate_auc": 0.5,
+      "sensor_max_z_heldout_proxy": {
+        "tp": 951,
+        "fp": 512,
+        "tn": 8878,
+        "fn": 569,
+        "precision": 0.6500341763499659,
+        "recall": 0.6256578947368421,
+        "f1": 0.6376131411330875,
+        "fpr": 0.05452609158679446,
+        "alert_rate": 0.13409715857011917,
+        "auc": 0.9267187937895858,
+        "ap": 0.5703261837202318
+      }
+    }
+  },
+  "ai4i_external": {
+    "dataset": "AI4I 2020 Predictive Maintenance (UCI)",
+    "n_train": 6000,
+    "n_cal": 2000,
+    "n_test": 2000,
+    "positive_rate_test": 0.041,
+    "auc": 0.88515094483583,
+    "ap": 0.42792309120036226,
+    "brier": 0.0342043000717975,
+    "brier_skill_vs_constant": 0.132144667656641,
+    "conformal_threshold": 0.06175724370179725,
+    "alerts": {
+      "tp": 54,
+      "fp": 182,
+      "tn": 1736,
+      "fn": 28,
+      "precision": 0.2288135593220339,
+      "recall": 0.6585365853658537,
+      "f1": 0.339622641509434,
+      "fpr": 0.0948905109489051,
+      "alert_rate": 0.118
+    }
+  },
+  "headline_metrics": {
+    "fd001_auc": 0.9957270101107366,
+    "fd001_ap": 0.9807203511150945,
+    "fd001_alert_precision": 0.6458333333333334,
+    "fd001_alert_recall": 1.0,
+    "fd001_alert_fpr": 0.12082444918265814,
+    "fd001_rul_mae": 26.90534225729991,
+    "fd001_median_lead_cycles": 48.5,
+    "fd001_official_test_auc": 1.0,
+    "fd003_transfer_auc": 0.9363732469032041,
+    "fd003_official_test_auc": 0.90625,
+    "fd003_median_lead_cycles": 30.0,
+    "ai4i_auc": 0.88515094483583,
+    "ai4i_alert_fpr": 0.0948905109489051
+  },
+  "figures": [
+    "/workspace/results/figures/fig1_fd001_score_hist.png",
+    "/workspace/results/figures/fig2_fd001_rul_scatter.png",
+    "/workspace/results/figures/fig3_discrimination_bars.png",
+    "/workspace/results/figures/fig4_alert_metrics.png",
+    "/workspace/results/figures/fig5_official_test_auc.png"
+  ],
+  "reproduce": "bash scripts/run_maturity5.sh"
+}

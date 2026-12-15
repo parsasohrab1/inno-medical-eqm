@@ -1,6 +1,7 @@
-"""Predictive maintenance for medical equipment: failure-risk model, health index and constrained maintenance plan.
+"""Predictive maintenance helpers: failure-risk model, health index and constrained maintenance plan.
 
-Lab prototype on SYNTHETIC data only (TRL 4).
+Synthetic-data lab path retained for unit tests / demo. Public-data maturity level 5
+evaluation lives in ``maturity5`` (NASA C-MAPSS + AI4I domain-transfer study).
 """
 import numpy as np
 
