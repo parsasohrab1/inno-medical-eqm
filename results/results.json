@@ -2,7 +2,7 @@
   "product": "MedEQM (inno-medical-eqm)",
   "maturity_level": 5,
   "claim": "Validated software prototype for conformal near-failure alerts and RUL regression on public run-to-failure benchmarks (NASA C-MAPSS) with external FD003 transfer and secondary AI4I equipment-failure check. NOT clinical validation; NOT hospital deployment; NOT closed-loop control.",
-  "domain_transfer": "C-MAPSS = turbofan simulation; AI4I = manufacturing machines. Neither is medical device telemetry. Results support MedEQM *methods* readiness only.",
+  "domain_transfer": "C-MAPSS = turbofan simulation (primary public run-to-failure benchmark). AI4I = synthetic manufacturing-style failure table (secondary only). Neither is medical device telemetry. Results support MedEQM *methods* readiness only.",
   "seed": 7,
   "horizon_cycles": 30,
   "alpha_false_alarm_target": 0.1,
