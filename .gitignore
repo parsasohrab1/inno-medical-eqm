@@ -3,3 +3,9 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 .venv/
+
+# Large raw public downloads (re-fetch via scripts/download_public_data.py)
+data/public/cmapss/*.txt
+data/public/cmapss/*.pdf
+data/public/cmapss/*.zip
+data/public/ai4i/*.csv

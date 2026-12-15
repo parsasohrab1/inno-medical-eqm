@@ -1,52 +1,57 @@
-# inno-medical-eqm
+# MedEQM (`inno-medical-eqm`)
 
-**نگهداری پیش‌بینانه‌ی تجهیزات پزشکی**
+**Medical Equipment Predictive Maintenance** — conformal near-failure alerts and RUL-style scoring for equipment telemetry fleets.
 
-> وضعیت: **TRL 4** — نمونه‌ی آزمایشگاهی با اعتبارسنجی اجزا روی **داده‌ی مصنوعی** (بدون داده‌ی بیمار). برای ارزیابی بالینی یا میدانی آماده نیست. ← [مستندات TRL](docs/TRL.md)
+**Maturity level 5** (software methods): validated on **public run-to-failure benchmarks** (NASA C-MAPSS) with external transfer (FD003) and a secondary equipment-failure check (UCI AI4I 2020).  
+**Not** clinical validation. **Not** hospital deployment. **Not** closed-loop control.  
+C-MAPSS/AI4I are **domain-transfer proxies** (turbofan simulation / manufacturing), not medical-device sensors — see [docs/MATURITY.md](docs/MATURITY.md).
 
-## نیاز شناسایی‌شده
-خرابی ناگهانی MRI، دیالیز، ونتیلاتور و توقف خدمات.
+## Maturity level 5 evidence
 
-## محصول
-پیش‌بینی خرابی و زمان‌بندی نگهداری بر اساس سوابق و داده‌ی کارکرد.
+| Item | Detail |
+|---|---|
+| Primary data | NASA C-MAPSS turbofan run-to-failure (`FD001` held-out units; official truncated test) |
+| External | `FD003` transfer of FD001-trained model; UCI AI4I 2020 machine-failure labels |
+| Licence / source | C-MAPSS via Zenodo 15346912 (CC BY 4.0; NASA PCoE); AI4I UCI CC BY 4.0 — URLs & checksums in `data/public/DATA_PROVENANCE.json` |
+| One command | `bash scripts/run_maturity5.sh` |
+| Results | `results/results.json` + `results/figures/` from the real run |
+| Limits | No plant/clinical deployment claims; honest domain transfer |
 
-## کاربران و ذی‌نفعان
-مهندسی پزشکی بیمارستان، معاونت توسعه
+### Reproduce
 
-## قابلیت‌های هدف
-- شاخص سلامت هر دستگاه
-- پیش‌بینی احتمال خرابی ۳۰ روز آینده
-- برنامه‌ی نگهداری و قطعات
-
-## داده
-سوابق تعمیر، ساعت کارکرد، کدهای خطا. در مراحل اولیه فقط داده‌ی مصنوعی یا بی‌نام‌شده استفاده می‌شود.
-
-## ریسک‌ها و محدودیت‌ها
-نبود داده‌ی حسگر در بسیاری از دستگاه‌ها؛ شروع از سوابق تعمیر.
-
-## مسیر پیشنهادی
-1. ✅ TRL 1 → 2: تعریف نیاز و معیار موفقیت (جدول معیارها در [docs/TRL.md](docs/TRL.md)).
-2. ✅ TRL 3: نمونه‌ی آزمایشگاهی روی داده‌ی مصنوعی همراه با تست.
-3. ✅ TRL 4: اعتبارسنجی اجزا در آزمایشگاه با تست‌های خودکار (CI روی هر push).
-4. ⬜ TRL 5: اعتبارسنجی در محیط مرتبط با داده‌ی واقعی بی‌نام‌شده — نیازمندی‌ها در [docs/TRL.md](docs/TRL.md).
-
-## یادداشت
-این ریپو بخشی از مجموعه‌ی `inno-medical-*` برای دانشگاه‌های علوم پزشکی و وزارت بهداشت است. هیچ‌یک از خروجی‌ها جایگزین قضاوت بالینی نیست.
-
-## راه‌اندازی سریع
 ```bash
-pip install -r requirements.txt           # فقط numpy
-export PYTHONPATH=src
-python -m inno_medical_eqm generate --out data/sample # تولید داده‌ی مصنوعی (قطعی با seed)
-python -m inno_medical_eqm validate                   # اجرای معیارهای TRL 4 روی ۳ seed
-python -m inno_medical_eqm demo
-python -m unittest discover -s tests -v
+python3 -m pip install -r requirements.txt
+bash scripts/run_maturity5.sh
+# or step-wise:
+python3 scripts/download_public_data.py
+PYTHONPATH=src python3 -m inno_medical_eqm maturity5
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-## آنچه پیاده‌سازی شده
-مدل لجستیک (numpy) برای خرابی ۳۰ روز آینده، شاخص سلامت ۰ تا ۱۰۰، برنامه‌ی نگهداری با سقف ساعت تکنسین، پیش‌بینی خرابی به تفکیک نوع دستگاه.
+### Method (short)
 
-## نتیجه‌ی اعتبارسنجی (داده‌ی مصنوعی)
-نتیجه‌ی کامل: [docs/VALIDATION.md](docs/VALIDATION.md) · کارت داده: [docs/DATA_CARD.md](docs/DATA_CARD.md)
+1. Windowed sensor features (mean/std/slope) on C-MAPSS trajectories.
+2. Logistic near-failure risk with horizon `H=30` cycles (`RUL ≤ H`).
+3. Ridge RUL regression baseline.
+4. **Conformal** threshold on calibration negatives targeting empirical false-alarm rate ≈ `α=0.1`.
+5. Unit-held-out FD001; transfer to FD003; secondary AI4I tabular split.
 
-> ⚠️ همه‌ی اعداد روی داده‌ی مصنوعی‌اند و ادعای عملکرد بالینی یا میدانی نیستند.
+## Product intent (hospital ops)
+
+Target users: clinical engineering / hospital biomed teams. Product features (health index, 30-day risk, technician-hour plan) remain available on the synthetic demo path and as planning hooks around the public-data risk scores. Field CMMS/sensor integration is **out of scope** for this maturity level 5 study.
+
+## Synthetic lab demo (optional)
+
+```bash
+export PYTHONPATH=src
+python -m inno_medical_eqm generate --out data/sample
+python -m inno_medical_eqm validate
+python -m inno_medical_eqm demo
+```
+
+## Licence / citation for data
+
+- Saxena & Goebel (2008), NASA Prognostics Data Repository — C-MAPSS.
+- Matzka (2020), AI4I 2020 Predictive Maintenance Dataset — UCI.
+
+Author contact for papers: Mohammad Parsa Sohrabi (`oil.ms.sohrabi@gmail.com`).

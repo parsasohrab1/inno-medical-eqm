@@ -1,0 +1,30 @@
+{
+  "downloaded_utc": "2026-12-15T06:52:25Z",
+  "datasets": [
+    {
+      "name": "NASA C-MAPSS Turbofan Engine Degradation Simulation",
+      "files": [
+        "CMAPSSData.zip"
+      ],
+      "source_url": "https://zenodo.org/records/15346912/files/CMAPSSData.zip?download=1",
+      "canonical_citation": "A. Saxena and K. Goebel (2008). Turbofan Engine Degradation Simulation Data Set, NASA Prognostics Data Repository, NASA Ames Research Center.",
+      "also_listed_at": "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data",
+      "licence": "Creative Commons Attribution 4.0 International (Zenodo record 15346912); NASA PCoE redistribution",
+      "md5": "79a22f36e80606c69d0e9e4da5bb2b7a",
+      "role": "primary_run_to_failure_benchmark_FD001_heldout_FD003_external",
+      "sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f"
+    },
+    {
+      "name": "AI4I 2020 Predictive Maintenance Dataset",
+      "files": [
+        "ai4i2020.csv"
+      ],
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00601/ai4i2020.csv",
+      "canonical_citation": "S. Matzka (2020). AI4I 2020 Predictive Maintenance Dataset. UCI Machine Learning Repository.",
+      "licence": "Creative Commons Attribution 4.0 (UCI)",
+      "role": "secondary_external_tabular_equipment_failure_proxy",
+      "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e"
+    }
+  ],
+  "domain_transfer_note": "Neither dataset is hospital/clinical equipment telemetry. C-MAPSS is NASA turbofan simulation; AI4I is a synthetic manufacturing-style table. Used as public run-to-failure / equipment-failure proxies for MedEQM software methods only."
+}
