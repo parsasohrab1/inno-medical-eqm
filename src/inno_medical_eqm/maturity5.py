@@ -333,8 +333,9 @@ def run(alpha: float = 0.1, horizon: int = 30, seed: int = 7) -> dict:
             "deployment; NOT closed-loop control."
         ),
         "domain_transfer": (
-            "C-MAPSS = turbofan simulation; AI4I = manufacturing machines. Neither is medical "
-            "device telemetry. Results support MedEQM *methods* readiness only."
+            "C-MAPSS = turbofan simulation (primary public run-to-failure benchmark). "
+            "AI4I = synthetic manufacturing-style failure table (secondary only). "
+            "Neither is medical device telemetry. Results support MedEQM *methods* readiness only."
         ),
         "seed": seed,
         "horizon_cycles": horizon,
